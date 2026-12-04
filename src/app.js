@@ -21,11 +21,12 @@
 
   var canvas;
   var ctx;
+  var prefersReducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var state = {
     ratio: 2,
     branch: -1,
     preset: 'circle',
-    playing: true,
+    playing: !prefersReducedMotion,
     phase: 0,
     speedPercent: 14,
     inputTrail: [],
@@ -520,6 +521,9 @@
     canvas = byId('pantograph-canvas');
     ctx = canvas.getContext('2d');
     bindControls();
+    if (prefersReducedMotion) {
+      byId('play-pause').textContent = 'Resume preset motion';
+    }
     resetTrace();
     runSelfTest();
     window.requestAnimationFrame(animationStep);

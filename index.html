@@ -13,9 +13,7 @@
 <body>
   <header class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Offline affine geometry studio + printable CAD kit</p>
       <h1>PantographLab</h1>
-      <p class="tagline">Trace a shape with point P and watch pen point Q draw the exact homothetic copy. Anchor O, tracer P, and pen Q remain collinear while OQ / OP = k for 2x, 3x, or 4x scaling.</p>
     </div>
     <div class="hero-card" aria-label="core affine audit">
       <span class="metric-label">exact scale ratio</span>
@@ -27,7 +25,6 @@
   <main>
     <section class="panel audit-strip" aria-labelledby="audit-title">
       <div class="section-heading">
-        <p class="eyebrow">deterministic certificate</p>
         <h2 id="audit-title">Local math audit</h2>
       </div>
       <div class="audit-grid">
@@ -39,7 +36,6 @@
 
     <section class="studio-layout" id="studio">
       <aside class="panel controls" aria-labelledby="controls-title">
-        <p class="eyebrow">interactive bench</p>
         <h2 id="controls-title">Scaling controls</h2>
 
         <label class="control-label" for="scale-select">Scale ratio</label>
@@ -87,7 +83,6 @@
       <section class="panel canvas-panel" aria-labelledby="canvas-title">
         <div class="canvas-heading">
           <div>
-            <p class="eyebrow">live parallelogram</p>
             <h2 id="canvas-title">Pantograph workspace</h2>
           </div>
           <p class="mechanism-note">Thick transparent strokes represent the 18 mm wide printed links. Small circles are the indexed pivot holes; dark filled holes are active for the selected ratio. Recessed tactile pips in the printed links count 2, 3, or 4 immediately before the corresponding ratio hole.</p>
@@ -99,7 +94,6 @@
     <section class="panel" aria-labelledby="readout-title">
       <div class="section-heading inline-heading">
         <div>
-          <p class="eyebrow">numeric proof monitor</p>
           <h2 id="readout-title">Live exactness readouts</h2>
         </div>
         <div class="mini-stats"><span id="active-hole-map">loading hole map</span></div>
@@ -119,7 +113,6 @@
     <section class="math-layout">
       <article class="panel" aria-labelledby="proof-title">
         <div class="section-heading">
-          <p class="eyebrow">vector proof</p>
           <h2 id="proof-title">Why the copy is exactly similar</h2>
         </div>
         <p>Let u be the unit vector along the first long link and v the unit vector along the second long link. With the indexed holes set for ratio k and unit pitch a = b = 30 mm:</p>
@@ -131,7 +124,6 @@ Q = k (a u + b v) = kP</pre>
 
       <article class="panel" aria-labelledby="holes-title">
         <div class="section-heading">
-          <p class="eyebrow">printed hole indexing</p>
           <h2 id="holes-title">2x / 3x / 4x hole map</h2>
         </div>
         <table>
@@ -150,7 +142,6 @@ Q = k (a u + b v) = kP</pre>
 
     <section class="panel" aria-labelledby="collision-title">
       <div class="section-heading">
-        <p class="eyebrow">workspace boundary</p>
         <h2 id="collision-title">Collision-audited tracer annulus</h2>
       </div>
       <p>The studio constrains tracer P to a 25.5 mm to 54.0 mm annulus about O. In this workspace the included angle phi stays within 50 to 130 degrees. Opposite links 1 and 4 occupy vertically separated planes. Opposite links 2 and 3 share a plane but remain separated; the worst same-height capsule margin is positive at 2x and phi = 50 degrees. The Python generator and test suite independently audit this envelope.</p>

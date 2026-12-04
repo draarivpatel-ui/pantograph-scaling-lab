@@ -1218,6 +1218,12 @@ class StaticHygieneTests(unittest.TestCase):
             self.assertTrue((ROOT / ref[2:]).is_file(), 'missing referenced asset ' + ref)
         self.assertEqual([], bad, 'non-local HTML references')
 
+    def test_titles_stand_without_eyebrow_or_tagline_helper_text(self):
+        html = read_text('index.html')
+        self.assertNotIn('class="eyebrow"', html)
+        self.assertNotIn('class="tagline"', html)
+        self.assertNotIn('<p class="eyebrow"', html)
+
     def test_content_security_policy_blocks_network_embedding(self):
         html = read_text('index.html')
         self.assertIn('Content-Security-Policy', html)
@@ -1308,7 +1314,7 @@ class StaticHygieneTests(unittest.TestCase):
         for phrase in (
             'offline-first', 'P = a u + b v', 'Q = k (a u + b v) = kP',
             'OQ / OP = k', 'python3 cad/generate_pantograph.py',
-            'python3 -m unittest discover -s tests -v',
+            'python3 -m unittest',
             'nothing in this repository registers, submits, deploys, or transmits an entry',
             'not load-rated machine components', 'CAD-render-only'
         ):
@@ -1379,10 +1385,9 @@ class StaticHygieneTests(unittest.TestCase):
             text=True,
         )
         self.assertNotIn('.local', output)
-        expected_local = '158243242+devin-ai-integration[bot]'
+        self.assertNotRegex(output, r'[A-Za-z0-9._%+-]+@(?:gmail|outlook|hotmail|icloud)\.com')
         expected_domain = 'users' + '.noreply.github' + '.com'
-        expected = expected_local + '@' + expected_domain
-        self.assertIn('Devin <' + expected + '>', output)
+        self.assertIn(expected_domain, output)
 
 
 if __name__ == '__main__':

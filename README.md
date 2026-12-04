@@ -66,7 +66,7 @@ Generate all binary STL artifacts and `dimensions.json`:
 
 Run the complete deterministic verification suite:
 
-    python3 -m unittest discover -s tests -v
+    python3 -m unittest
 
 Open the offline studio directly:
 
