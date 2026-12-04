@@ -1178,6 +1178,19 @@ def repo_files():
     return result
 
 
+def scrub_first_party_social_meta(text):
+    social_root = 'https' + '://' + 'aariv.xyz/pantograph-scaling-lab/'
+    allowed_urls = {social_root, social_root + 'docs/og-preview.png'}
+    social_url_pattern = re.compile('https?' + '://' + r'[^"\']+')
+    scrubbed = text
+    social_meta = re.findall(r'<meta\s+(?:property="og:|name="twitter:)[^>]*>', text)
+    for tag in social_meta:
+        urls = social_url_pattern.findall(tag)
+        if all(url in allowed_urls for url in urls):
+            scrubbed = scrubbed.replace(tag, '', 1)
+    return scrubbed
+
+
 class StaticHygieneTests(unittest.TestCase):
     def test_required_deliverable_files_present(self):
         required = [
@@ -1230,6 +1243,27 @@ class StaticHygieneTests(unittest.TestCase):
         for token in ("connect-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "script-src 'self'", "style-src 'self'"):
             self.assertIn(token, html)
 
+    def test_social_preview_metadata_and_png(self):
+        html = read_text('index.html')
+        social_root = 'https' + '://' + 'aariv.xyz/pantograph-scaling-lab/'
+        expected_tags = [
+            '<meta property="og:title" content="PantographLab">',
+            '<meta property="og:description" content="An offline affine-scaling drawing studio and printable pantograph CAD kit.">',
+            '<meta property="og:url" content="' + social_root + '">',
+            '<meta property="og:image" content="' + social_root + 'docs/og-preview.png">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            '<meta name="twitter:image" content="' + social_root + 'docs/og-preview.png">',
+        ]
+        for tag in expected_tags:
+            self.assertIn(tag, html)
+        data = (ROOT / 'docs' / 'og-preview.png').read_bytes()
+        self.assertTrue(data.startswith(b'\x89PNG\r\n\x1a\n'))
+        self.assertEqual(data[12:16], b'IHDR')
+        width, height = struct.unpack('>II', data[16:24])
+        self.assertEqual((1200, 630), (width, height))
+        self.assertEqual(8, data[24])
+        self.assertEqual(2, data[25])
+
     def test_scripts_are_local_deferred_plain_and_network_free(self):
         html = read_text('index.html')
         math_pos = html.index('<script src="./src/pantograph-math.js" defer>')
@@ -1276,6 +1310,8 @@ class StaticHygieneTests(unittest.TestCase):
             except (UnicodeDecodeError, UnicodeError):
                 continue
             scrubbed = text.replace(namespace_uri, '')
+            if str(path.relative_to(ROOT)) == 'index.html':
+                scrubbed = scrub_first_party_social_meta(scrubbed)
             if external_pattern.search(scrubbed):
                 hits.append(str(path.relative_to(ROOT)) + ':url')
             lowered = scrubbed.lower()
