@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>PantographLab - Affine-Scaling Drawing Linkage Studio</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./src/pantograph-math.js" defer></script>
+  <script src="./src/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Offline affine geometry studio + printable CAD kit</p>
+      <h1>PantographLab</h1>
+      <p class="tagline">Trace a shape with point P and watch pen point Q draw the exact homothetic copy. Anchor O, tracer P, and pen Q remain collinear while OQ / OP = k for 2x, 3x, or 4x scaling.</p>
+    </div>
+    <div class="hero-card" aria-label="core affine audit">
+      <span class="metric-label">exact scale ratio</span>
+      <strong id="header-ratio">loading</strong>
+      <span class="metric-note">Q = kP about anchor O</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel audit-strip" aria-labelledby="audit-title">
+      <div class="section-heading">
+        <p class="eyebrow">deterministic certificate</p>
+        <h2 id="audit-title">Local math audit</h2>
+      </div>
+      <div class="audit-grid">
+        <div class="audit-item"><span>max O-P-Q cross product</span><strong id="header-cross">loading</strong></div>
+        <div class="audit-item"><span>same-height link clearance</span><strong id="header-collision">loading</strong></div>
+        <div class="audit-item wide"><span>self-test envelope</span><strong id="selftest-detail">loading</strong></div>
+      </div>
+    </section>
+
+    <section class="studio-layout" id="studio">
+      <aside class="panel controls" aria-labelledby="controls-title">
+        <p class="eyebrow">interactive bench</p>
+        <h2 id="controls-title">Scaling controls</h2>
+
+        <label class="control-label" for="scale-select">Scale ratio</label>
+        <select id="scale-select">
+          <option value="2" selected>2x enlargement</option>
+          <option value="3">3x enlargement</option>
+          <option value="4">4x enlargement</option>
+        </select>
+
+        <label class="control-label" for="branch-select">Parallelogram branch</label>
+        <select id="branch-select">
+          <option value="-1" selected>elbow branch A</option>
+          <option value="1">elbow branch B</option>
+        </select>
+
+        <label class="control-label" for="preset-select">Tracer input</label>
+        <select id="preset-select">
+          <option value="circle" selected>circle preset</option>
+          <option value="square">square preset</option>
+          <option value="star">five-point star preset</option>
+          <option value="heart">heart preset</option>
+          <option value="lissajous">lissajous preset</option>
+          <option value="freehand">freehand drag input</option>
+        </select>
+
+        <label class="control-label" for="speed-slider">Preset trace speed <output id="speed-value">14 percent/s</output></label>
+        <input id="speed-slider" type="range" min="4" max="40" step="1" value="14">
+
+        <div class="button-row">
+          <button type="button" id="play-pause">Pause preset motion</button>
+          <button type="button" id="reset-trace" class="secondary">Reset trace</button>
+          <button type="button" id="self-test" class="secondary">Run self-test</button>
+          <button type="button" id="export-svg" class="accent">Export SVG template</button>
+        </div>
+
+        <div class="status-card">
+          <span class="metric-label">studio status</span>
+          <p id="status-line">Loading offline studio.</p>
+          <span class="metric-note" id="trail-count">0 recorded tracer samples</span>
+        </div>
+
+        <p class="hint">Drag inside the blue tracer annulus to draw freehand. The tracer is clamped to the collision-audited workspace.</p>
+      </aside>
+
+      <section class="panel canvas-panel" aria-labelledby="canvas-title">
+        <div class="canvas-heading">
+          <div>
+            <p class="eyebrow">live parallelogram</p>
+            <h2 id="canvas-title">Pantograph workspace</h2>
+          </div>
+          <p class="mechanism-note">Thick transparent strokes represent the 18 mm wide printed links. Small circles are the indexed pivot holes; dark filled holes are active for the selected ratio. Recessed tactile pips in the printed links count 2, 3, or 4 immediately before the corresponding ratio hole.</p>
+        </div>
+        <canvas id="pantograph-canvas" width="1100" height="720" aria-label="interactive pantograph affine scaling canvas"></canvas>
+      </section>
+    </section>
+
+    <section class="panel" aria-labelledby="readout-title">
+      <div class="section-heading inline-heading">
+        <div>
+          <p class="eyebrow">numeric proof monitor</p>
+          <h2 id="readout-title">Live exactness readouts</h2>
+        </div>
+        <div class="mini-stats"><span id="active-hole-map">loading hole map</span></div>
+      </div>
+      <div class="fact-grid">
+        <div><span>measured OQ / OP</span><strong id="ratio-readout">loading</strong></div>
+        <div><span>absolute ratio error</span><strong id="ratio-error">loading</strong></div>
+        <div><span>|P x Q| collinearity residual</span><strong id="cross-error">loading</strong></div>
+        <div><span>OP tracer radius</span><strong id="tracer-radius">loading</strong></div>
+        <div><span>OQ pen radius</span><strong id="pen-radius">loading</strong></div>
+        <div><span>included link angle phi</span><strong id="phi-readout">loading</strong></div>
+        <div><span>same-height clearance margin</span><strong id="collision-margin">loading</strong></div>
+        <div><span>max link closure error</span><strong id="closure-error">loading</strong></div>
+      </div>
+    </section>
+
+    <section class="math-layout">
+      <article class="panel" aria-labelledby="proof-title">
+        <div class="section-heading">
+          <p class="eyebrow">vector proof</p>
+          <h2 id="proof-title">Why the copy is exactly similar</h2>
+        </div>
+        <p>Let u be the unit vector along the first long link and v the unit vector along the second long link. With the indexed holes set for ratio k and unit pitch a = b = 30 mm:</p>
+        <pre>P = a u + b v
+Q = k a u + k b v
+Q = k (a u + b v) = kP</pre>
+        <p>Because Q is always the scalar multiple kP from the fixed anchor O, all three points O, P, Q are collinear and OQ / OP = k. This is a homothety: lengths scale by k, angles are preserved, circles remain circles, and polygons remain similar polygons.</p>
+      </article>
+
+      <article class="panel" aria-labelledby="holes-title">
+        <div class="section-heading">
+          <p class="eyebrow">printed hole indexing</p>
+          <h2 id="holes-title">2x / 3x / 4x hole map</h2>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ratio</th><th>link 1: O-A-C</th><th>link 2: C-B-Q</th><th>link 4: B-P</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2x</td><td>0 - 30 - 60 mm</td><td>0 - 30 - 60 mm</td><td>0 - 30 mm</td></tr>
+            <tr><td>3x</td><td>0 - 30 - 90 mm</td><td>0 - 30 - 90 mm</td><td>0 - 60 mm</td></tr>
+            <tr><td>4x</td><td>0 - 30 - 120 mm</td><td>0 - 30 - 120 mm</td><td>0 - 90 mm</td></tr>
+          </tbody>
+        </table>
+        <p>Link 3 always spans A-P = 30 mm. Pivot bores are 6.30 mm nominal for 6.00 mm pins and collet pilots, a 0.30 mm diametral clearance.</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="collision-title">
+      <div class="section-heading">
+        <p class="eyebrow">workspace boundary</p>
+        <h2 id="collision-title">Collision-audited tracer annulus</h2>
+      </div>
+      <p>The studio constrains tracer P to a 25.5 mm to 54.0 mm annulus about O. In this workspace the included angle phi stays within 50 to 130 degrees. Opposite links 1 and 4 occupy vertically separated planes. Opposite links 2 and 3 share a plane but remain separated; the worst same-height capsule margin is positive at 2x and phi = 50 degrees. The Python generator and test suite independently audit this envelope.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>PantographLab is local-only: every calculation, canvas, SVG export, digest-free audit, and CAD artifact is generated on this device. Nothing here submits contest entries or transmits data.</p>
+  </footer>
+</body>
+</html>

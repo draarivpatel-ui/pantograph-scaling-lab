@@ -1,0 +1,793 @@
+{
+  "anchor_foot": {
+    "anchor_bore_center_xy_mm": [
+      42.0,
+      30.0
+    ],
+    "edge_wall_at_anchor_bore_mm": 26.85,
+    "height_mm": 60.0,
+    "planar_material_area_mm2": 4952.555449274875,
+    "planar_points": 84,
+    "surface_triangles": 84,
+    "thickness_mm": 5.0,
+    "width_mm": 84.0
+  },
+  "bed_limit_xy_mm": [
+    180.0,
+    180.0
+  ],
+  "collet_layout": [
+    {
+      "center_xy_mm": [
+        12.0,
+        12.0
+      ],
+      "construction": "single revolved manifold shell with stepped through bore",
+      "minimum_pilot_tip_wall_mm": 2.4,
+      "nominal_tool_diameter_mm": 7.5,
+      "outer_diameter_mm": 16.0,
+      "overall_height_mm": 18.0,
+      "part": "pencil_collet_Q",
+      "pilot_diameter_mm": 5.8,
+      "pilot_diametral_clearance_mm": 0.5,
+      "pilot_length_mm": 5.0,
+      "pivot_bore_ideal_diameter_mm": 6.3,
+      "tool_bore_diameter_mm": 7.8,
+      "tool_diametral_clearance_mm": 0.3,
+      "upper_collet_wall_mm": 4.1
+    },
+    {
+      "center_xy_mm": [
+        34.0,
+        12.0
+      ],
+      "construction": "single revolved manifold shell with stepped through bore",
+      "minimum_pilot_tip_wall_mm": 2.4,
+      "nominal_tool_diameter_mm": 5.0,
+      "outer_diameter_mm": 16.0,
+      "overall_height_mm": 17.0,
+      "part": "stylus_collet_P",
+      "pilot_diameter_mm": 5.8,
+      "pilot_diametral_clearance_mm": 0.5,
+      "pilot_length_mm": 9.0,
+      "pivot_bore_ideal_diameter_mm": 6.3,
+      "tool_bore_diameter_mm": 5.3,
+      "tool_diametral_clearance_mm": 0.3,
+      "upper_collet_wall_mm": 5.35
+    }
+  ],
+  "indexed_link_geometry": {
+    "adjustable_indexed": {
+      "adjacent_hole_ligament_mm": 23.7,
+      "boss_radius_mm": 9.0,
+      "end_center_span_mm": 90.0,
+      "indexed_hole_x_mm": [
+        0.0,
+        30.0,
+        60.0,
+        90.0
+      ],
+      "planar_material_area_mm2": 1748.8747557972135,
+      "planar_points": null,
+      "radial_edge_wall_mm": 5.85,
+      "ratio_index_pips": [
+        {
+          "center_xy_mm": [
+            19.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 2,
+          "target_hole_x_mm": 30.0
+        },
+        {
+          "center_xy_mm": [
+            24.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 2,
+          "target_hole_x_mm": 30.0
+        },
+        {
+          "center_xy_mm": [
+            44.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 3,
+          "target_hole_x_mm": 60.0
+        },
+        {
+          "center_xy_mm": [
+            49.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 3,
+          "target_hole_x_mm": 60.0
+        },
+        {
+          "center_xy_mm": [
+            54.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 3,
+          "target_hole_x_mm": 60.0
+        },
+        {
+          "center_xy_mm": [
+            69.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 90.0
+        },
+        {
+          "center_xy_mm": [
+            74.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 90.0
+        },
+        {
+          "center_xy_mm": [
+            79.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 90.0
+        },
+        {
+          "center_xy_mm": [
+            84.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 90.0
+        }
+      ],
+      "surface_triangles": null,
+      "thickness_mm": 4.0,
+      "top_step_material_area_mm2": 1731.2407032338303
+    },
+    "long_indexed": {
+      "adjacent_hole_ligament_mm": 23.7,
+      "boss_radius_mm": 9.0,
+      "end_center_span_mm": 120.0,
+      "indexed_hole_x_mm": [
+        0.0,
+        30.0,
+        60.0,
+        90.0,
+        120.0
+      ],
+      "planar_material_area_mm2": 2257.657715327572,
+      "planar_points": null,
+      "radial_edge_wall_mm": 5.85,
+      "ratio_index_pips": [
+        {
+          "center_xy_mm": [
+            49.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 2,
+          "target_hole_x_mm": 60.0
+        },
+        {
+          "center_xy_mm": [
+            54.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 2,
+          "target_hole_x_mm": 60.0
+        },
+        {
+          "center_xy_mm": [
+            74.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 3,
+          "target_hole_x_mm": 90.0
+        },
+        {
+          "center_xy_mm": [
+            79.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 3,
+          "target_hole_x_mm": 90.0
+        },
+        {
+          "center_xy_mm": [
+            84.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 3,
+          "target_hole_x_mm": 90.0
+        },
+        {
+          "center_xy_mm": [
+            99.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 120.0
+        },
+        {
+          "center_xy_mm": [
+            104.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 120.0
+        },
+        {
+          "center_xy_mm": [
+            109.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 120.0
+        },
+        {
+          "center_xy_mm": [
+            114.0,
+            0.0
+          ],
+          "depth_mm": 0.7,
+          "radius_mm": 0.8,
+          "ratio": 4,
+          "target_hole_x_mm": 120.0
+        }
+      ],
+      "surface_triangles": null,
+      "thickness_mm": 4.0,
+      "top_step_material_area_mm2": 2240.023662764189
+    },
+    "short_tracer": {
+      "adjacent_hole_ligament_mm": 23.7,
+      "boss_radius_mm": 9.0,
+      "end_center_span_mm": 30.0,
+      "indexed_hole_x_mm": [
+        0.0,
+        30.0
+      ],
+      "planar_material_area_mm2": 731.3088367364969,
+      "planar_points": 146,
+      "radial_edge_wall_mm": 5.85,
+      "ratio_index_pips": [],
+      "surface_triangles": 148,
+      "thickness_mm": 4.0,
+      "top_step_material_area_mm2": 731.3088367364969
+    }
+  },
+  "link_geometry": {
+    "boss_radius_mm": 9.0,
+    "cap_segments_per_end": 24,
+    "minimum_structural_wall_mm": 2.4,
+    "radial_edge_wall_mm": 5.85,
+    "thickness_mm": 4.0,
+    "width_mm": 18.0,
+    "zero_support_orientation": "all links and the anchor foot lie flat; pins and collets stand upright"
+  },
+  "link_layout": [
+    {
+      "adjacent_hole_ligament_mm": 23.7,
+      "end_center_span_mm": 120.0,
+      "indexed_hole_centers_world_xy_mm": [
+        [
+          12.0,
+          15.0
+        ],
+        [
+          42.0,
+          15.0
+        ],
+        [
+          72.0,
+          15.0
+        ],
+        [
+          102.0,
+          15.0
+        ],
+        [
+          132.0,
+          15.0
+        ]
+      ],
+      "kind": "long_indexed",
+      "origin_xy_mm": [
+        12.0,
+        15.0
+      ],
+      "part": "long_link_1_O_to_C",
+      "radial_edge_wall_mm": 5.85,
+      "thickness_mm": 4.0
+    },
+    {
+      "adjacent_hole_ligament_mm": 23.7,
+      "end_center_span_mm": 120.0,
+      "indexed_hole_centers_world_xy_mm": [
+        [
+          12.0,
+          42.0
+        ],
+        [
+          42.0,
+          42.0
+        ],
+        [
+          72.0,
+          42.0
+        ],
+        [
+          102.0,
+          42.0
+        ],
+        [
+          132.0,
+          42.0
+        ]
+      ],
+      "kind": "long_indexed",
+      "origin_xy_mm": [
+        12.0,
+        42.0
+      ],
+      "part": "long_link_2_C_to_Q",
+      "radial_edge_wall_mm": 5.85,
+      "thickness_mm": 4.0
+    },
+    {
+      "adjacent_hole_ligament_mm": 23.7,
+      "end_center_span_mm": 90.0,
+      "indexed_hole_centers_world_xy_mm": [
+        [
+          12.0,
+          69.0
+        ],
+        [
+          42.0,
+          69.0
+        ],
+        [
+          72.0,
+          69.0
+        ],
+        [
+          102.0,
+          69.0
+        ]
+      ],
+      "kind": "adjustable_indexed",
+      "origin_xy_mm": [
+        12.0,
+        69.0
+      ],
+      "part": "adjustable_link_4_B_to_P",
+      "radial_edge_wall_mm": 5.85,
+      "thickness_mm": 4.0
+    },
+    {
+      "adjacent_hole_ligament_mm": 23.7,
+      "end_center_span_mm": 30.0,
+      "indexed_hole_centers_world_xy_mm": [
+        [
+          12.0,
+          96.0
+        ],
+        [
+          42.0,
+          96.0
+        ]
+      ],
+      "kind": "short_tracer",
+      "origin_xy_mm": [
+        12.0,
+        96.0
+      ],
+      "part": "short_link_3_A_to_P",
+      "radial_edge_wall_mm": 5.85,
+      "thickness_mm": 4.0
+    }
+  ],
+  "openscad_reference": {
+    "file": "pantograph_reference.scad",
+    "role": "human-readable parametric reference model; checked-in binary STLs are emitted by generate_pantograph.py"
+  },
+  "pantograph": {
+    "kinematic_audit": {
+      "closure_tolerance_mm": 1e-12,
+      "cross_tolerance_mm2": 1e-09,
+      "max_abs_link_closure_error_mm": 2.842170943040401e-14,
+      "max_abs_opq_cross_mm2": 1.8189894035458565e-12,
+      "max_abs_ratio_error": 8.881784197001252e-16,
+      "ratio_tolerance": 1e-12,
+      "sample_count": 1224
+    },
+    "ratio_hole_map": {
+      "2": {
+        "enlargement_ratio": 2.0,
+        "link1_O_to_C": {
+          "A_x_mm": 30.0,
+          "C_x_mm": 60.0,
+          "O_x_mm": 0.0
+        },
+        "link2_C_to_Q": {
+          "B_x_mm": 30.0,
+          "C_x_mm": 0.0,
+          "Q_x_mm": 60.0
+        },
+        "link3_A_to_P": {
+          "A_x_mm": 0.0,
+          "P_x_mm": 30.0
+        },
+        "link4_B_to_P": {
+          "B_x_mm": 0.0,
+          "P_x_mm": 30.0
+        }
+      },
+      "3": {
+        "enlargement_ratio": 3.0,
+        "link1_O_to_C": {
+          "A_x_mm": 30.0,
+          "C_x_mm": 90.0,
+          "O_x_mm": 0.0
+        },
+        "link2_C_to_Q": {
+          "B_x_mm": 30.0,
+          "C_x_mm": 0.0,
+          "Q_x_mm": 90.0
+        },
+        "link3_A_to_P": {
+          "A_x_mm": 0.0,
+          "P_x_mm": 30.0
+        },
+        "link4_B_to_P": {
+          "B_x_mm": 0.0,
+          "P_x_mm": 60.0
+        }
+      },
+      "4": {
+        "enlargement_ratio": 4.0,
+        "link1_O_to_C": {
+          "A_x_mm": 30.0,
+          "C_x_mm": 120.0,
+          "O_x_mm": 0.0
+        },
+        "link2_C_to_Q": {
+          "B_x_mm": 30.0,
+          "C_x_mm": 0.0,
+          "Q_x_mm": 120.0
+        },
+        "link3_A_to_P": {
+          "A_x_mm": 0.0,
+          "P_x_mm": 30.0
+        },
+        "link4_B_to_P": {
+          "B_x_mm": 0.0,
+          "P_x_mm": 90.0
+        }
+      }
+    },
+    "ratios": [
+      2,
+      3,
+      4
+    ],
+    "unit_a_mm": 30.0,
+    "unit_b_mm": 30.0,
+    "vector_proof": "P = a*u + b*v and Q = k*a*u + k*b*v = k*P, so O, P, Q are collinear and OQ/OP = k"
+  },
+  "pin_fit": {
+    "bore_polygon_apothem_mm": 3.1499999999999995,
+    "bore_polygon_circumradius_mm": 3.1567588630429935,
+    "bore_segments": 48,
+    "effective_radial_clearance_mm": 0.15,
+    "ideal_bore_diameter_mm": 6.3,
+    "ideal_bore_radius_mm": 3.15,
+    "inscribed_bore_compensation_factor": 1.0021456708072995,
+    "pin_nominal_diameter_mm": 6.0,
+    "specified_diametral_clearance_mm": 0.3
+  },
+  "pin_layout": [
+    {
+      "center_xy_mm": [
+        10.0,
+        10.0
+      ],
+      "central_relief_bore_diameter_mm": 1.2,
+      "finger_width_deg": 70.0,
+      "flange_diameter_mm": 9.6,
+      "flange_thickness_mm": 2.4,
+      "kind": "anchor",
+      "minimum_finger_wall_mm": 2.4,
+      "overall_height_mm": 14.2,
+      "part": "anchor_pin_O",
+      "relief_floor_z_mm": 5.799999999999999,
+      "shaft_top_z_mm": 12.2,
+      "shank_diameter_mm": 6.0,
+      "slot_count": 4,
+      "slot_floor_z_mm": 7.199999999999999,
+      "slot_width_deg": 20.0,
+      "snap_ridge_max_diameter_mm": 6.76
+    },
+    {
+      "center_xy_mm": [
+        23.0,
+        10.0
+      ],
+      "central_relief_bore_diameter_mm": 1.2,
+      "finger_width_deg": 70.0,
+      "flange_diameter_mm": 9.6,
+      "flange_thickness_mm": 2.4,
+      "kind": "joint",
+      "minimum_finger_wall_mm": 2.4,
+      "overall_height_mm": 13.2,
+      "part": "joint_pin_A",
+      "relief_floor_z_mm": 4.799999999999999,
+      "shaft_top_z_mm": 11.2,
+      "shank_diameter_mm": 6.0,
+      "slot_count": 4,
+      "slot_floor_z_mm": 6.199999999999999,
+      "slot_width_deg": 20.0,
+      "snap_ridge_max_diameter_mm": 6.76
+    },
+    {
+      "center_xy_mm": [
+        36.0,
+        10.0
+      ],
+      "central_relief_bore_diameter_mm": 1.2,
+      "finger_width_deg": 70.0,
+      "flange_diameter_mm": 9.6,
+      "flange_thickness_mm": 2.4,
+      "kind": "joint",
+      "minimum_finger_wall_mm": 2.4,
+      "overall_height_mm": 13.2,
+      "part": "joint_pin_C",
+      "relief_floor_z_mm": 4.799999999999999,
+      "shaft_top_z_mm": 11.2,
+      "shank_diameter_mm": 6.0,
+      "slot_count": 4,
+      "slot_floor_z_mm": 6.199999999999999,
+      "slot_width_deg": 20.0,
+      "snap_ridge_max_diameter_mm": 6.76
+    },
+    {
+      "center_xy_mm": [
+        49.0,
+        10.0
+      ],
+      "central_relief_bore_diameter_mm": 1.2,
+      "finger_width_deg": 70.0,
+      "flange_diameter_mm": 9.6,
+      "flange_thickness_mm": 2.4,
+      "kind": "joint",
+      "minimum_finger_wall_mm": 2.4,
+      "overall_height_mm": 13.2,
+      "part": "joint_pin_B",
+      "relief_floor_z_mm": 4.799999999999999,
+      "shaft_top_z_mm": 11.2,
+      "shank_diameter_mm": 6.0,
+      "slot_count": 4,
+      "slot_floor_z_mm": 6.199999999999999,
+      "slot_width_deg": 20.0,
+      "snap_ridge_max_diameter_mm": 6.76
+    },
+    {
+      "center_xy_mm": [
+        62.0,
+        10.0
+      ],
+      "central_relief_bore_diameter_mm": 1.2,
+      "finger_width_deg": 70.0,
+      "flange_diameter_mm": 9.6,
+      "flange_thickness_mm": 2.4,
+      "kind": "joint",
+      "minimum_finger_wall_mm": 2.4,
+      "overall_height_mm": 13.2,
+      "part": "spare_joint_pin_1",
+      "relief_floor_z_mm": 4.799999999999999,
+      "shaft_top_z_mm": 11.2,
+      "shank_diameter_mm": 6.0,
+      "slot_count": 4,
+      "slot_floor_z_mm": 6.199999999999999,
+      "slot_width_deg": 20.0,
+      "snap_ridge_max_diameter_mm": 6.76
+    },
+    {
+      "center_xy_mm": [
+        23.0,
+        24.0
+      ],
+      "central_relief_bore_diameter_mm": 1.2,
+      "finger_width_deg": 70.0,
+      "flange_diameter_mm": 9.6,
+      "flange_thickness_mm": 2.4,
+      "kind": "joint",
+      "minimum_finger_wall_mm": 2.4,
+      "overall_height_mm": 13.2,
+      "part": "spare_joint_pin_2",
+      "relief_floor_z_mm": 4.799999999999999,
+      "shaft_top_z_mm": 11.2,
+      "shank_diameter_mm": 6.0,
+      "slot_count": 4,
+      "slot_floor_z_mm": 6.199999999999999,
+      "slot_width_deg": 20.0,
+      "snap_ridge_max_diameter_mm": 6.76
+    }
+  ],
+  "print_settings": {
+    "bottom_solid_layers": 4,
+    "brim_mm": 3,
+    "first_layer_height_mm": 0.24,
+    "infill_percent": 40,
+    "layer_height_mm": 0.2,
+    "material": "PETG is the suggested starting point for flexing snap pins; PLA is a reasonable starting point for rigid links",
+    "nozzle_diameter_mm": 0.4,
+    "orientation": "links and anchor foot flat; pins and collets upright on their lowest annular or flange faces",
+    "perimeters": 4,
+    "supports": "none in the modeled orientations",
+    "top_solid_layers": 5
+  },
+  "schema": "pantograph-scaling-lab.dimensions.v1",
+  "stl_files": {
+    "pantograph_anchor_foot.stl": {
+      "bounds_mm": {
+        "x_mm": [
+          0.0,
+          84.0
+        ],
+        "y_mm": [
+          0.0,
+          60.0
+        ],
+        "z_mm": [
+          0.0,
+          5.0
+        ]
+      },
+      "bytes": 16884,
+      "signed_volume_mm3": 24762.777246374382,
+      "span_xy_mm": [
+        84.0,
+        60.0
+      ],
+      "triangles": 336
+    },
+    "pantograph_collets.stl": {
+      "bounds_mm": {
+        "x_mm": [
+          4.0,
+          42.0
+        ],
+        "y_mm": [
+          4.0,
+          20.0
+        ],
+        "z_mm": [
+          0.0,
+          18.0
+        ]
+      },
+      "bytes": 153684,
+      "signed_volume_mm3": 3698.6571869079726,
+      "span_xy_mm": [
+        38.0,
+        16.0
+      ],
+      "triangles": 3072
+    },
+    "pantograph_links.stl": {
+      "bounds_mm": {
+        "x_mm": [
+          3.0,
+          141.0
+        ],
+        "y_mm": [
+          6.0,
+          105.0
+        ],
+        "z_mm": [
+          0.0,
+          4.0
+        ]
+      },
+      "bytes": 285184,
+      "signed_volume_mm3": 27944.964582372584,
+      "span_xy_mm": [
+        138.0,
+        99.0
+      ],
+      "triangles": 5702
+    },
+    "pantograph_pivot_pins.stl": {
+      "bounds_mm": {
+        "x_mm": [
+          5.2,
+          66.8
+        ],
+        "y_mm": [
+          5.2,
+          28.8
+        ],
+        "z_mm": [
+          0.0,
+          14.2
+        ]
+      },
+      "bytes": 691284,
+      "signed_volume_mm3": 2555.557869381664,
+      "span_xy_mm": [
+        61.599999999999994,
+        23.6
+      ],
+      "triangles": 13824
+    }
+  },
+  "units": "mm",
+  "workspace": {
+    "collision_audit": {
+      "adjacent_joint_pairs_are_intentional_interfaces": true,
+      "analytic_parallel_centerline_mm": 22.98133329356934,
+      "analytic_parallel_margin_mm": 4.981333293569339,
+      "link_width_mm": 18.0,
+      "min_same_height_planar_margin_mm": 4.981333293569328,
+      "min_vertical_gap_for_separated_pairs_mm": 4.0,
+      "phi_max_deg": 130.0,
+      "phi_min_deg": 50.0,
+      "phi_sample_count": 41,
+      "sample_count": 2952,
+      "theta_step_deg": 15.0,
+      "unintended_collision_count": 0,
+      "worst_same_height_case": {
+        "centerline_distance_mm": 22.981333293569328,
+        "pair": [
+          "link2_CQ",
+          "link3_AP"
+        ],
+        "phi_deg": 50.0,
+        "ratio": 2,
+        "theta_deg": 120.0
+      }
+    },
+    "phi_max_deg": 130.0,
+    "phi_min_deg": 50.0,
+    "tracer_radius_max_mm": 54.0,
+    "tracer_radius_min_mm": 25.5
+  }
+}
