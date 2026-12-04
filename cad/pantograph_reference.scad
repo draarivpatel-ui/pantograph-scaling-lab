@@ -69,8 +69,8 @@ module anchor_foot(width=84, height=60, radius=8, thickness=5) {
   }
 }
 
-module slotted_pin(shaft_top=11.2) {
-  z_slot = shaft_top - 5.0;
+module slotted_pin(shaft_top=8.15) {
+  z_slot = shaft_top - 4.0;
   z_top = shaft_top + 2.0;
   difference() {
     union() {
@@ -90,8 +90,8 @@ module slotted_pin(shaft_top=11.2) {
       translate([0, 0, z_top - 0.4])
         cylinder(h=0.4, d1=pin_nominal_d - 0.40, d2=pin_nominal_d - 1.80, $fn=72);
     }
-    translate([0, 0, z_slot - 1.4])
-      cylinder(h=z_top - z_slot + 1.5, r=0.6, $fn=48);
+    translate([0, 0, z_slot - 0.8])
+      cylinder(h=z_top - z_slot + 0.9, r=0.6, $fn=48);
     for (quadrant = [0:3]) {
       rotate([0, 0, quadrant * 90])
         translate([-0.2, -1.0, z_slot])
@@ -131,12 +131,12 @@ module link_plate() {
 }
 
 module pin_plate() {
-  translate([10, 10, 0]) slotted_pin(12.2);
-  translate([23, 10, 0]) slotted_pin(11.2);
-  translate([36, 10, 0]) slotted_pin(11.2);
-  translate([49, 10, 0]) slotted_pin(11.2);
-  translate([62, 10, 0]) slotted_pin(11.2);
-  translate([23, 24, 0]) slotted_pin(11.2);
+  translate([10, 10, 0]) slotted_pin(9.15);
+  translate([23, 10, 0]) slotted_pin(8.15);
+  translate([36, 10, 0]) slotted_pin(8.15);
+  translate([49, 10, 0]) slotted_pin(8.15);
+  translate([62, 10, 0]) slotted_pin(8.15);
+  translate([23, 24, 0]) slotted_pin(8.15);
 }
 
 module collet_plate() {

@@ -6,7 +6,7 @@
     ],
     "edge_wall_at_anchor_bore_mm": 26.85,
     "height_mm": 60.0,
-    "planar_material_area_mm2": 4952.555449274875,
+    "planar_material_area_mm2": 4952.55544927,
     "planar_points": 84,
     "surface_triangles": 84,
     "thickness_mm": 5.0,
@@ -67,7 +67,7 @@
         60.0,
         90.0
       ],
-      "planar_material_area_mm2": 1748.8747557972135,
+      "planar_material_area_mm2": 1748.8747558,
       "planar_points": null,
       "radial_edge_wall_mm": 5.85,
       "ratio_index_pips": [
@@ -164,7 +164,7 @@
       ],
       "surface_triangles": null,
       "thickness_mm": 4.0,
-      "top_step_material_area_mm2": 1731.2407032338303
+      "top_step_material_area_mm2": 1731.24070323
     },
     "long_indexed": {
       "adjacent_hole_ligament_mm": 23.7,
@@ -177,7 +177,7 @@
         90.0,
         120.0
       ],
-      "planar_material_area_mm2": 2257.657715327572,
+      "planar_material_area_mm2": 2257.65771533,
       "planar_points": null,
       "radial_edge_wall_mm": 5.85,
       "ratio_index_pips": [
@@ -274,7 +274,7 @@
       ],
       "surface_triangles": null,
       "thickness_mm": 4.0,
-      "top_step_material_area_mm2": 2240.023662764189
+      "top_step_material_area_mm2": 2240.02366276
     },
     "short_tracer": {
       "adjacent_hole_ligament_mm": 23.7,
@@ -284,13 +284,13 @@
         0.0,
         30.0
       ],
-      "planar_material_area_mm2": 731.3088367364969,
+      "planar_material_area_mm2": 731.308836736,
       "planar_points": 146,
       "radial_edge_wall_mm": 5.85,
       "ratio_index_pips": [],
       "surface_triangles": 148,
       "thickness_mm": 4.0,
-      "top_step_material_area_mm2": 731.3088367364969
+      "top_step_material_area_mm2": 731.308836736
     }
   },
   "link_geometry": {
@@ -432,9 +432,9 @@
     "kinematic_audit": {
       "closure_tolerance_mm": 1e-12,
       "cross_tolerance_mm2": 1e-09,
-      "max_abs_link_closure_error_mm": 2.842170943040401e-14,
-      "max_abs_opq_cross_mm2": 1.8189894035458565e-12,
-      "max_abs_ratio_error": 8.881784197001252e-16,
+      "max_abs_link_closure_error_mm": 2.84217094304e-14,
+      "max_abs_opq_cross_mm2": 1.81898940355e-12,
+      "max_abs_ratio_error": 8.881784197e-16,
       "ratio_tolerance": 1e-12,
       "sample_count": 1224
     },
@@ -513,13 +513,13 @@
     "vector_proof": "P = a*u + b*v and Q = k*a*u + k*b*v = k*P, so O, P, Q are collinear and OQ/OP = k"
   },
   "pin_fit": {
-    "bore_polygon_apothem_mm": 3.1499999999999995,
-    "bore_polygon_circumradius_mm": 3.1567588630429935,
+    "bore_polygon_apothem_mm": 3.15,
+    "bore_polygon_circumradius_mm": 3.15675886304,
     "bore_segments": 48,
     "effective_radial_clearance_mm": 0.15,
     "ideal_bore_diameter_mm": 6.3,
     "ideal_bore_radius_mm": 3.15,
-    "inscribed_bore_compensation_factor": 1.0021456708072995,
+    "inscribed_bore_compensation_factor": 1.00214567081,
     "pin_nominal_diameter_mm": 6.0,
     "specified_diametral_clearance_mm": 0.3
   },
@@ -535,13 +535,13 @@
       "flange_thickness_mm": 2.4,
       "kind": "anchor",
       "minimum_finger_wall_mm": 2.4,
-      "overall_height_mm": 14.2,
+      "overall_height_mm": 11.15,
       "part": "anchor_pin_O",
-      "relief_floor_z_mm": 5.799999999999999,
-      "shaft_top_z_mm": 12.2,
+      "relief_floor_z_mm": 4.35,
+      "shaft_top_z_mm": 9.15,
       "shank_diameter_mm": 6.0,
       "slot_count": 4,
-      "slot_floor_z_mm": 7.199999999999999,
+      "slot_floor_z_mm": 5.15,
       "slot_width_deg": 20.0,
       "snap_ridge_max_diameter_mm": 6.76
     },
@@ -556,13 +556,13 @@
       "flange_thickness_mm": 2.4,
       "kind": "joint",
       "minimum_finger_wall_mm": 2.4,
-      "overall_height_mm": 13.2,
+      "overall_height_mm": 10.15,
       "part": "joint_pin_A",
-      "relief_floor_z_mm": 4.799999999999999,
-      "shaft_top_z_mm": 11.2,
+      "relief_floor_z_mm": 3.35,
+      "shaft_top_z_mm": 8.15,
       "shank_diameter_mm": 6.0,
       "slot_count": 4,
-      "slot_floor_z_mm": 6.199999999999999,
+      "slot_floor_z_mm": 4.15,
       "slot_width_deg": 20.0,
       "snap_ridge_max_diameter_mm": 6.76
     },
@@ -577,13 +577,13 @@
       "flange_thickness_mm": 2.4,
       "kind": "joint",
       "minimum_finger_wall_mm": 2.4,
-      "overall_height_mm": 13.2,
+      "overall_height_mm": 10.15,
       "part": "joint_pin_C",
-      "relief_floor_z_mm": 4.799999999999999,
-      "shaft_top_z_mm": 11.2,
+      "relief_floor_z_mm": 3.35,
+      "shaft_top_z_mm": 8.15,
       "shank_diameter_mm": 6.0,
       "slot_count": 4,
-      "slot_floor_z_mm": 6.199999999999999,
+      "slot_floor_z_mm": 4.15,
       "slot_width_deg": 20.0,
       "snap_ridge_max_diameter_mm": 6.76
     },
@@ -598,13 +598,13 @@
       "flange_thickness_mm": 2.4,
       "kind": "joint",
       "minimum_finger_wall_mm": 2.4,
-      "overall_height_mm": 13.2,
+      "overall_height_mm": 10.15,
       "part": "joint_pin_B",
-      "relief_floor_z_mm": 4.799999999999999,
-      "shaft_top_z_mm": 11.2,
+      "relief_floor_z_mm": 3.35,
+      "shaft_top_z_mm": 8.15,
       "shank_diameter_mm": 6.0,
       "slot_count": 4,
-      "slot_floor_z_mm": 6.199999999999999,
+      "slot_floor_z_mm": 4.15,
       "slot_width_deg": 20.0,
       "snap_ridge_max_diameter_mm": 6.76
     },
@@ -619,13 +619,13 @@
       "flange_thickness_mm": 2.4,
       "kind": "joint",
       "minimum_finger_wall_mm": 2.4,
-      "overall_height_mm": 13.2,
+      "overall_height_mm": 10.15,
       "part": "spare_joint_pin_1",
-      "relief_floor_z_mm": 4.799999999999999,
-      "shaft_top_z_mm": 11.2,
+      "relief_floor_z_mm": 3.35,
+      "shaft_top_z_mm": 8.15,
       "shank_diameter_mm": 6.0,
       "slot_count": 4,
-      "slot_floor_z_mm": 6.199999999999999,
+      "slot_floor_z_mm": 4.15,
       "slot_width_deg": 20.0,
       "snap_ridge_max_diameter_mm": 6.76
     },
@@ -640,17 +640,43 @@
       "flange_thickness_mm": 2.4,
       "kind": "joint",
       "minimum_finger_wall_mm": 2.4,
-      "overall_height_mm": 13.2,
+      "overall_height_mm": 10.15,
       "part": "spare_joint_pin_2",
-      "relief_floor_z_mm": 4.799999999999999,
-      "shaft_top_z_mm": 11.2,
+      "relief_floor_z_mm": 3.35,
+      "shaft_top_z_mm": 8.15,
       "shank_diameter_mm": 6.0,
       "slot_count": 4,
-      "slot_floor_z_mm": 6.199999999999999,
+      "slot_floor_z_mm": 4.15,
       "slot_width_deg": 20.0,
       "snap_ridge_max_diameter_mm": 6.76
     }
   ],
+  "pin_seating_audit": {
+    "anchor_stack_thickness_mm": 9.0,
+    "joint_stack_thickness_mm": 8.0,
+    "joints": {
+      "anchor": {
+        "elastic_radial_interference_in_bore_mm": 0.23,
+        "pin_length_below_flange_mm": 8.75,
+        "snap_ridge_depth_below_flange_mm": 8.17,
+        "snap_ridge_recess_above_lower_face_mm": 0.83,
+        "stack_thickness_mm": 9.0,
+        "tip_protrusion_below_lower_face_mm": 0.0,
+        "tip_recess_above_lower_face_mm": 0.25
+      },
+      "joint": {
+        "elastic_radial_interference_in_bore_mm": 0.23,
+        "pin_length_below_flange_mm": 7.75,
+        "snap_ridge_depth_below_flange_mm": 7.17,
+        "snap_ridge_recess_above_lower_face_mm": 0.83,
+        "stack_thickness_mm": 8.0,
+        "tip_protrusion_below_lower_face_mm": 0.0,
+        "tip_recess_above_lower_face_mm": 0.25
+      }
+    },
+    "retention_method": "shortened slotted snap pins remain inside the joint stack and retain by elastic interference in the bore rather than protruding barbs",
+    "zero_tip_collision_verified": true
+  },
   "print_settings": {
     "bottom_solid_layers": 4,
     "brim_mm": 3,
@@ -664,7 +690,7 @@
     "supports": "none in the modeled orientations",
     "top_solid_layers": 5
   },
-  "schema": "pantograph-scaling-lab.dimensions.v1",
+  "schema": "pantograph-scaling-lab.dimensions.v2",
   "stl_files": {
     "pantograph_anchor_foot.stl": {
       "bounds_mm": {
@@ -682,7 +708,7 @@
         ]
       },
       "bytes": 16884,
-      "signed_volume_mm3": 24762.777246374382,
+      "signed_volume_mm3": 24762.7772464,
       "span_xy_mm": [
         84.0,
         60.0
@@ -705,7 +731,7 @@
         ]
       },
       "bytes": 153684,
-      "signed_volume_mm3": 3698.6571869079726,
+      "signed_volume_mm3": 3698.65718691,
       "span_xy_mm": [
         38.0,
         16.0
@@ -728,7 +754,7 @@
         ]
       },
       "bytes": 285184,
-      "signed_volume_mm3": 27944.964582372584,
+      "signed_volume_mm3": 27944.9645824,
       "span_xy_mm": [
         138.0,
         99.0
@@ -747,13 +773,13 @@
         ],
         "z_mm": [
           0.0,
-          14.2
+          11.15
         ]
       },
       "bytes": 691284,
-      "signed_volume_mm3": 2555.557869381664,
+      "signed_volume_mm3": 2085.782838,
       "span_xy_mm": [
-        61.599999999999994,
+        61.6,
         23.6
       ],
       "triangles": 13824
@@ -763,10 +789,10 @@
   "workspace": {
     "collision_audit": {
       "adjacent_joint_pairs_are_intentional_interfaces": true,
-      "analytic_parallel_centerline_mm": 22.98133329356934,
-      "analytic_parallel_margin_mm": 4.981333293569339,
+      "analytic_parallel_centerline_mm": 22.9813332936,
+      "analytic_parallel_margin_mm": 4.98133329357,
       "link_width_mm": 18.0,
-      "min_same_height_planar_margin_mm": 4.981333293569328,
+      "min_same_height_planar_margin_mm": 4.98133329357,
       "min_vertical_gap_for_separated_pairs_mm": 4.0,
       "phi_max_deg": 130.0,
       "phi_min_deg": 50.0,
@@ -774,15 +800,16 @@
       "sample_count": 2952,
       "theta_step_deg": 15.0,
       "unintended_collision_count": 0,
+      "worst_case_tie_break": "canonical lowest ratio, phi, theta, and link-pair key among numerically tied minimum-margin poses",
       "worst_same_height_case": {
-        "centerline_distance_mm": 22.981333293569328,
+        "centerline_distance_mm": 22.9813332936,
         "pair": [
           "link2_CQ",
           "link3_AP"
         ],
         "phi_deg": 50.0,
         "ratio": 2,
-        "theta_deg": 120.0
+        "theta_deg": 0.0
       }
     },
     "phi_max_deg": 130.0,

@@ -19,6 +19,7 @@ import os
 import re
 import socket
 import socketserver
+import shutil
 import struct
 import subprocess
 import sys
@@ -880,8 +881,17 @@ class BinaryStlTests(unittest.TestCase):
     def test_generator_is_deterministic_byte_for_byte(self):
         watched = [path for path in self.files.values()] + [CAD / 'dimensions.json']
         before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in watched}
-        subprocess.check_output([sys.executable, str(CAD / 'generate_pantograph.py')], cwd=str(ROOT), stderr=subprocess.STDOUT)
-        after = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in watched}
+        with tempfile.TemporaryDirectory(prefix='pantograph-generator-') as temporary:
+            temporary_cad = Path(temporary)
+            shutil.copy2(CAD / 'generate_pantograph.py', temporary_cad / 'generate_pantograph.py')
+            subprocess.check_output(
+                [sys.executable, str(temporary_cad / 'generate_pantograph.py')],
+                cwd=str(temporary_cad), stderr=subprocess.STDOUT,
+            )
+            after = {
+                path.name: hashlib.sha256((temporary_cad / path.name).read_bytes()).hexdigest()
+                for path in watched
+            }
         self.assertEqual(before, after)
 
     def test_pin_fit_clearance_and_inscribed_bore_compensation(self):
@@ -894,7 +904,7 @@ class BinaryStlTests(unittest.TestCase):
         self.assertAlmostEqual(
             fit['ideal_bore_radius_mm'],
             fit['bore_polygon_circumradius_mm'] * math.cos(math.pi / fit['bore_segments']),
-            delta=1e-12,
+            delta=1e-11,
         )
         self.assertAlmostEqual(fit['ideal_bore_radius_mm'], fit['bore_polygon_apothem_mm'], delta=1e-12)
 
@@ -990,6 +1000,30 @@ class BinaryStlTests(unittest.TestCase):
         anchor = [item for item in pins if item['kind'] == 'anchor'][0]
         joint = [item for item in pins if item['kind'] == 'joint'][0]
         self.assertGreater(anchor['shaft_top_z_mm'], joint['shaft_top_z_mm'])
+
+    def test_seated_snap_pins_do_not_protrude_into_foot_or_table(self):
+        audit = self.dimensions['pin_seating_audit']
+        self.assertTrue(audit['zero_tip_collision_verified'])
+        expected_lengths = {'joint': 7.75, 'anchor': 8.75}
+        expected_stacks = {'joint': 8.0, 'anchor': 9.0}
+        for item in self.dimensions['pin_layout']:
+            center = item['center_xy_mm']
+            vertices = []
+            for triangle in self.meshes['pins']['triangles']:
+                for point in triangle['vertices']:
+                    if math.hypot(point[0] - center[0], point[1] - center[1]) < 5.0:
+                        vertices.append(point)
+            measured_length = max(point[2] for point in vertices) - item['flange_thickness_mm']
+            kind = item['kind']
+            with self.subTest(part=item['part']):
+                self.assertAlmostEqual(expected_lengths[kind], measured_length, delta=3.0e-5)
+                self.assertAlmostEqual(expected_stacks[kind] - measured_length, 0.25, delta=3.0e-5)
+                self.assertLess(measured_length, expected_stacks[kind])
+                row = audit['joints'][kind]
+                self.assertAlmostEqual(0.25, row['tip_recess_above_lower_face_mm'], places=12)
+                self.assertEqual(0.0, row['tip_protrusion_below_lower_face_mm'])
+                self.assertAlmostEqual(0.83, row['snap_ridge_recess_above_lower_face_mm'], places=12)
+                self.assertGreater(row['elastic_radial_interference_in_bore_mm'], 0.0)
 
     def test_pin_mesh_cross_section_matches_nominal_shank_and_clearance(self):
         pin_centers = [item['center_xy_mm'] for item in self.dimensions['pin_layout']]

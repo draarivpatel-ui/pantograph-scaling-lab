@@ -95,7 +95,7 @@ The deterministic generator currently reports:
 | `pantograph_anchor_foot.stl` | 336 | 16,884 | 24,762.777 mm^3 | 84.00 x 60.00 mm |
 | `pantograph_collets.stl` | 3,072 | 153,684 | 3,698.657 mm^3 | 38.00 x 16.00 mm |
 | `pantograph_links.stl` | 5,702 | 285,184 | 27,944.965 mm^3 | 138.00 x 99.00 mm |
-| `pantograph_pivot_pins.stl` | 13,824 | 691,284 | 2,555.558 mm^3 | 61.60 x 23.60 mm |
+| `pantograph_pivot_pins.stl` | 13,824 | 691,284 | 2,085.783 mm^3 | 61.60 x 23.60 mm |
 
 Each file is a binary STL with a positive signed volume, paired oriented edges, finite vertices, and an XY span below the 180 x 180 mm bed budget. The tests re-parse the binary files rather than trusting the generator report.
 
@@ -123,6 +123,10 @@ The collision-audited planar stack order is intentional:
 3. link 4 (B-P) is the top moving link.
 
 Thus A and C join bottom-to-middle links, while B and P join middle-to-top links. The stylus collet is inserted downward through the two linked layers at P; its 9 mm pilot spans the 8 mm joint stack and its shoulder rests above the top link. The pencil collet is inserted downward through the single end hole at Q; its 5 mm pilot spans the 4 mm link. The slotted snap pins are used at O, A, B, and C, with the longer pin reserved for the anchor-foot stack at O.
+
+The snap pins are shortened so they never protrude into the anchor foot or the table. A joint pin extends 7.75 mm below its flange inside the 8 mm two-link stack, and the anchor pin extends 8.75 mm below its flange inside the 9 mm foot-plus-link stack. Both tips stop 0.25 mm above the lower face of their stacks. The snap ridges also remain inside the bores, 0.83 mm above the lower face, so retention is by elastic interference rather than by a protruding barb. The exact seating audit is recorded in `cad/dimensions.json` and checked against the shipped pin mesh by the test suite.
+
+`dimensions.json` is canonically rounded before serialization. The generator therefore reproduces the JSON and all four binary STL files byte-for-byte across current Python versions, and the verification suite regenerates them in a temporary directory without modifying the committed artifacts.
 
 ## Printing notes, without physical claims
 

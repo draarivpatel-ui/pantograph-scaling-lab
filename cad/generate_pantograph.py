@@ -15,6 +15,20 @@ from pathlib import Path
 TAU = math.tau if hasattr(math, 'tau') else math.pi * 2.0
 ROOT = Path(__file__).resolve().parent
 
+
+def canonicalize_json(value):
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError('dimensions.json cannot contain a non-finite float')
+        return float(format(value, '.12g'))
+    if isinstance(value, list):
+        return [canonicalize_json(item) for item in value]
+    if isinstance(value, tuple):
+        return [canonicalize_json(item) for item in value]
+    if isinstance(value, dict):
+        return dict((key, canonicalize_json(item)) for key, item in value.items())
+    return value
+
 # Pantograph geometry. The unit length is indexed along the long bars. For a
 # ratio k, O-A=a, O-C=k*a, C-B=b, C-Q=k*b, A-P=b, and B-P=(k-1)*a.
 UNIT_MM = 30.0
@@ -42,6 +56,20 @@ LINK_CAP_SEGMENTS = 24
 ANCHOR_THICKNESS_MM = 5.0
 PIN_ANGULAR_SEGMENTS = 72
 PIN_FLANGE_THICKNESS_MM = 2.4
+PIN_NOSE_EXTENSION_AFTER_SHAFT_TOP_MM = 2.0
+PIN_STACK_END_CLEARANCE_MM = 0.25
+PIN_SLOT_LENGTH_MM = 4.0
+PIN_RELIEF_DEPTH_MM = 0.8
+JOINT_STACK_THICKNESS_MM = 2.0 * LINK_THICKNESS_MM
+ANCHOR_STACK_THICKNESS_MM = ANCHOR_THICKNESS_MM + LINK_THICKNESS_MM
+JOINT_PIN_SHAFT_TOP_MM = (
+    JOINT_STACK_THICKNESS_MM - PIN_STACK_END_CLEARANCE_MM
+    + PIN_FLANGE_THICKNESS_MM - PIN_NOSE_EXTENSION_AFTER_SHAFT_TOP_MM
+)
+ANCHOR_PIN_SHAFT_TOP_MM = (
+    ANCHOR_STACK_THICKNESS_MM - PIN_STACK_END_CLEARANCE_MM
+    + PIN_FLANGE_THICKNESS_MM - PIN_NOSE_EXTENSION_AFTER_SHAFT_TOP_MM
+)
 COLLET_ANGULAR_SEGMENTS = 64
 MIN_STRUCTURAL_WALL_MM = 2.4
 BED_LIMIT_X_MM = 180.0
@@ -831,8 +859,8 @@ def slotted_pin_mesh(shaft_top, segments=PIN_ANGULAR_SEGMENTS):
     """
     if segments % 36 != 0:
         raise ValueError('pin angular segment count must align with the 10-degree slot grid')
-    z_slot = shaft_top - 5.0
-    z_relief = z_slot - 1.4
+    z_slot = shaft_top - PIN_SLOT_LENGTH_MM
+    z_relief = z_slot - PIN_RELIEF_DEPTH_MM
     z_top = shaft_top + 2.0
     r_inner = 0.6
     r_shank = PIN_NOMINAL_DIAMETER_MM / 2.0
@@ -847,6 +875,8 @@ def slotted_pin_mesh(shaft_top, segments=PIN_ANGULAR_SEGMENTS):
     ]
     if r_shank - r_inner < MIN_STRUCTURAL_WALL_MM:
         raise AssertionError('snap finger wall is below the structural wall budget')
+    if z_relief - PIN_FLANGE_THICKNESS_MM < 0.8:
+        raise AssertionError('snap-pin relief floor leaves too little material above the flange')
     units = []
     for index in range(segments):
         angle = TAU * index / segments
@@ -1012,6 +1042,8 @@ def slotted_pin_mesh(shaft_top, segments=PIN_ANGULAR_SEGMENTS):
         'slot_width_deg': 20.0,
         'finger_width_deg': 70.0,
         'minimum_finger_wall_mm': r_shank - r_inner,
+        'slot_length_mm': PIN_SLOT_LENGTH_MM,
+        'relief_depth_mm': PIN_RELIEF_DEPTH_MM,
     }
 
 
@@ -1025,8 +1057,8 @@ def build_pivot_pins():
         ('spare_joint_pin_2', 'joint', 23.0, 24.0),
     ]
     pin_specs = {
-        'anchor': slotted_pin_mesh(12.2),
-        'joint': slotted_pin_mesh(11.2),
+        'anchor': slotted_pin_mesh(ANCHOR_PIN_SHAFT_TOP_MM),
+        'joint': slotted_pin_mesh(JOINT_PIN_SHAFT_TOP_MM),
     }
     triangles = []
     layout = []
@@ -1052,6 +1084,44 @@ def build_pivot_pins():
             'minimum_finger_wall_mm': spec['minimum_finger_wall_mm'],
         })
     return triangles, {'layout': layout, 'pin_count': len(plans)}
+
+
+def pin_seating_audit(pin_metadata):
+    rows = {}
+    for kind, stack_thickness in (
+        ('joint', JOINT_STACK_THICKNESS_MM),
+        ('anchor', ANCHOR_STACK_THICKNESS_MM),
+    ):
+        item = next(entry for entry in pin_metadata['layout'] if entry['kind'] == kind)
+        length_below_flange = item['overall_height_mm'] - PIN_FLANGE_THICKNESS_MM
+        tip_recess = stack_thickness - length_below_flange
+        ridge_depth_below_flange = item['shaft_top_z_mm'] + 1.42 - PIN_FLANGE_THICKNESS_MM
+        ridge_recess = stack_thickness - ridge_depth_below_flange
+        ridge_radius = item['snap_ridge_max_diameter_mm'] / 2.0
+        rows[kind] = {
+            'stack_thickness_mm': stack_thickness,
+            'pin_length_below_flange_mm': length_below_flange,
+            'tip_recess_above_lower_face_mm': tip_recess,
+            'tip_protrusion_below_lower_face_mm': max(0.0, length_below_flange - stack_thickness),
+            'snap_ridge_depth_below_flange_mm': ridge_depth_below_flange,
+            'snap_ridge_recess_above_lower_face_mm': ridge_recess,
+            'elastic_radial_interference_in_bore_mm': ridge_radius - IDEAL_BORE_RADIUS_MM,
+        }
+    verified = all(
+        row['tip_recess_above_lower_face_mm'] > 0.0
+        and row['tip_protrusion_below_lower_face_mm'] == 0.0
+        and row['snap_ridge_recess_above_lower_face_mm'] > 0.0
+        and row['snap_ridge_depth_below_flange_mm'] < row['stack_thickness_mm']
+        and row['elastic_radial_interference_in_bore_mm'] > 0.0
+        for row in rows.values()
+    )
+    return {
+        'joints': rows,
+        'joint_stack_thickness_mm': JOINT_STACK_THICKNESS_MM,
+        'anchor_stack_thickness_mm': ANCHOR_STACK_THICKNESS_MM,
+        'retention_method': 'shortened slotted snap pins remain inside the joint stack and retain by elastic interference in the bore rather than protruding barbs',
+        'zero_tip_collision_verified': verified,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1305,7 +1375,7 @@ def collision_audit():
     min_vertical_gap = float('inf')
     collisions = 0
     samples = 0
-    worst = None
+    worst_candidates = []
     for ratio in RATIOS:
         for theta_index in range(24):
             theta = theta_index * 15.0
@@ -1329,17 +1399,23 @@ def collision_audit():
                             segments[first][0], segments[first][1],
                             segments[second][0], segments[second][1])
                         margin = distance - 2.0 * LINK_BOSS_RADIUS_MM
-                        if margin < min_planar_margin:
+                        if margin < min_planar_margin - 1.0e-9:
                             min_planar_margin = margin
-                            worst = {
+                            worst_candidates = []
+                        if margin <= min_planar_margin + 1.0e-9:
+                            worst_candidates.append({
                                 'ratio': ratio,
                                 'theta_deg': theta,
                                 'phi_deg': phi,
                                 'pair': [first, second],
                                 'centerline_distance_mm': distance,
-                            }
+                            })
                         if margin <= 0.0:
                             collisions += 1
+    worst = min(
+        worst_candidates,
+        key=lambda item: (item['ratio'], item['phi_deg'], item['theta_deg'], tuple(item['pair'])),
+    )
     analytic_centerline = (min(RATIOS) - 1.0) * UNIT_MM * math.sin(math.radians(SWEEP_PHI_MIN_DEG))
     analytic_margin = analytic_centerline - 2.0 * LINK_BOSS_RADIUS_MM
     return {
@@ -1352,6 +1428,7 @@ def collision_audit():
         'unintended_collision_count': collisions,
         'min_same_height_planar_margin_mm': min_planar_margin,
         'worst_same_height_case': worst,
+        'worst_case_tie_break': 'canonical lowest ratio, phi, theta, and link-pair key among numerically tied minimum-margin poses',
         'min_vertical_gap_for_separated_pairs_mm': min_vertical_gap,
         'analytic_parallel_centerline_mm': analytic_centerline,
         'analytic_parallel_margin_mm': analytic_margin,
@@ -1427,6 +1504,9 @@ def generate():
     link_triangles, link_metadata = build_link_plate()
     anchor_triangles, anchor_metadata = build_anchor_foot()
     pin_triangles, pin_metadata = build_pivot_pins()
+    pin_seating = pin_seating_audit(pin_metadata)
+    if not pin_seating['zero_tip_collision_verified']:
+        raise AssertionError('snap-pin seating audit failed')
     collet_triangles, collet_metadata = build_collets()
 
     outputs = [
@@ -1456,7 +1536,7 @@ def generate():
         }
 
     dimensions = {
-        'schema': 'pantograph-scaling-lab.dimensions.v1',
+        'schema': 'pantograph-scaling-lab.dimensions.v2',
         'units': 'mm',
         'pantograph': {
             'unit_a_mm': UNIT_MM,
@@ -1497,6 +1577,7 @@ def generate():
         'indexed_link_geometry': link_metadata['link_geometry'],
         'anchor_foot': anchor_metadata,
         'pin_layout': pin_metadata['layout'],
+        'pin_seating_audit': pin_seating,
         'collet_layout': collet_metadata['layout'],
         'stl_files': stl_metadata,
         'bed_limit_xy_mm': [BED_LIMIT_X_MM, BED_LIMIT_Y_MM],
@@ -1518,7 +1599,7 @@ def generate():
             'role': 'human-readable parametric reference model; checked-in binary STLs are emitted by generate_pantograph.py',
         },
     }
-    text = json.dumps(dimensions, indent=2, sort_keys=True) + '\n'
+    text = json.dumps(canonicalize_json(dimensions), indent=2, sort_keys=True) + '\n'
     (ROOT / 'dimensions.json').write_text(text, encoding='ascii')
     print('Generated PantographLab CAD artifacts:')
     for filename in sorted(stl_metadata):
