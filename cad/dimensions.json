@@ -22,7 +22,7 @@
         12.0,
         12.0
       ],
-      "construction": "single revolved manifold shell with stepped through bore",
+      "construction": "single revolved manifold shell with stepped through bore and support-free 45-degree-class shoulder chamfer",
       "minimum_pilot_tip_wall_mm": 2.4,
       "nominal_tool_diameter_mm": 7.5,
       "outer_diameter_mm": 16.0,
@@ -32,6 +32,8 @@
       "pilot_diametral_clearance_mm": 0.5,
       "pilot_length_mm": 5.0,
       "pivot_bore_ideal_diameter_mm": 6.3,
+      "shoulder_chamfer_height_mm": 5.5,
+      "shoulder_chamfer_slope": 0.927272727273,
       "tool_bore_diameter_mm": 7.8,
       "tool_diametral_clearance_mm": 0.3,
       "upper_collet_wall_mm": 4.1
@@ -41,7 +43,7 @@
         34.0,
         12.0
       ],
-      "construction": "single revolved manifold shell with stepped through bore",
+      "construction": "single revolved manifold shell with stepped through bore and support-free 45-degree-class shoulder chamfer",
       "minimum_pilot_tip_wall_mm": 2.4,
       "nominal_tool_diameter_mm": 5.0,
       "outer_diameter_mm": 16.0,
@@ -51,6 +53,8 @@
       "pilot_diametral_clearance_mm": 0.5,
       "pilot_length_mm": 9.0,
       "pivot_bore_ideal_diameter_mm": 6.3,
+      "shoulder_chamfer_height_mm": 5.5,
+      "shoulder_chamfer_slope": 0.927272727273,
       "tool_bore_diameter_mm": 5.3,
       "tool_diametral_clearance_mm": 0.3,
       "upper_collet_wall_mm": 5.35
@@ -731,7 +735,7 @@
         ]
       },
       "bytes": 153684,
-      "signed_volume_mm3": 3698.65718691,
+      "signed_volume_mm3": 2590.10685389,
       "span_xy_mm": [
         38.0,
         16.0

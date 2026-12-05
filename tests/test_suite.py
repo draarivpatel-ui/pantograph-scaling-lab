@@ -1216,7 +1216,7 @@ def scrub_first_party_social_meta(text):
     social_root = 'https' + '://' + 'aariv.xyz/pantograph-scaling-lab/'
     allowed_urls = {social_root, social_root + 'docs/og-preview.png'}
     social_url_pattern = re.compile('https?' + '://' + r'[^"\']+')
-    scrubbed = text
+    scrubbed = text.replace('<link rel="canonical" href="' + social_root + '" />', '', 1)
     social_meta = re.findall(r'<meta\s+(?:property="og:|name="twitter:)[^>]*>', text)
     for tag in social_meta:
         urls = social_url_pattern.findall(tag)
@@ -1253,11 +1253,14 @@ class StaticHygieneTests(unittest.TestCase):
 
     def test_html_asset_references_are_local_and_exist(self):
         html = read_text('index.html')
+        social_root = 'https' + '://' + 'aariv.xyz/pantograph-scaling-lab/'
+        canonical_tag = '<link rel="canonical" href="' + social_root + '" />'
+        self.assertIn(canonical_tag, html)
         refs = re.findall(r'\b(?:src|href)=["\']([^"\']+)["\']', html)
         self.assertGreaterEqual(len(refs), 4)
         bad = []
         for ref in refs:
-            if ref.startswith('#'):
+            if ref.startswith('#') or ref == social_root:
                 continue
             if not ref.startswith('./'):
                 bad.append(ref)

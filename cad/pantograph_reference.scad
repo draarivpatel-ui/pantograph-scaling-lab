@@ -112,7 +112,7 @@ module revolved_profile_z(points) {
 function collet_profile(upper_r, pilot_len, height) = [
   [0.5, 0.0], [0.5, 2.0], [1.2, 2.0], [1.2, 4.0],
   [2.0, 4.0], [2.0, 6.0], [upper_r, 6.0], [upper_r, height],
-  [8.0, height], [8.0, pilot_len], [2.9, pilot_len], [2.9, 0.0]
+  [8.0, height], [8.0, pilot_len + 5.5], [2.9, pilot_len], [2.9, 0.0]
 ];
 
 module pencil_collet() {

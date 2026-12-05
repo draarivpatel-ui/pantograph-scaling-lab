@@ -71,6 +71,7 @@ ANCHOR_PIN_SHAFT_TOP_MM = (
     + PIN_FLANGE_THICKNESS_MM - PIN_NOSE_EXTENSION_AFTER_SHAFT_TOP_MM
 )
 COLLET_ANGULAR_SEGMENTS = 64
+COLLET_SHOULDER_CHAMFER_HEIGHT_MM = 5.5
 MIN_STRUCTURAL_WALL_MM = 2.4
 BED_LIMIT_X_MM = 180.0
 BED_LIMIT_Y_MM = 180.0
@@ -1170,6 +1171,7 @@ def stepped_collet_profile(upper_bore_radius, pilot_length, total_height):
     pilot_radius = 2.9
     # The central opening is stepped like a simplified pencil cone: 1.0 mm at
     # the tip, then 2.4 mm, 4.0 mm, and finally the nominal tool bore.
+    chamfer_top = pilot_length + COLLET_SHOULDER_CHAMFER_HEIGHT_MM
     profile = [
         (0.5, 0.0),
         (0.5, 2.0),
@@ -1180,7 +1182,7 @@ def stepped_collet_profile(upper_bore_radius, pilot_length, total_height):
         (upper_bore_radius, 6.0),
         (upper_bore_radius, total_height),
         (outer_radius, total_height),
-        (outer_radius, pilot_length),
+        (outer_radius, chamfer_top),
         (pilot_radius, pilot_length),
         (pilot_radius, 0.0),
     ]
@@ -1188,6 +1190,10 @@ def stepped_collet_profile(upper_bore_radius, pilot_length, total_height):
         raise AssertionError('collet pilot tip wall is below 2.4 mm')
     if outer_radius - upper_bore_radius < MIN_STRUCTURAL_WALL_MM:
         raise AssertionError('collet upper wall is below 2.4 mm')
+    if chamfer_top >= total_height:
+        raise AssertionError('collet shoulder chamfer consumes the entire upper body')
+    if (outer_radius - pilot_radius) / COLLET_SHOULDER_CHAMFER_HEIGHT_MM > 1.0:
+        raise AssertionError('collet shoulder chamfer exceeds the 45-degree printability limit')
     return profile
 
 
@@ -1231,7 +1237,9 @@ def build_collets():
             'overall_height_mm': spec['total_height_mm'],
             'minimum_pilot_tip_wall_mm': 2.4,
             'upper_collet_wall_mm': 8.0 - spec['upper_bore_radius'],
-            'construction': 'single revolved manifold shell with stepped through bore',
+            'shoulder_chamfer_height_mm': COLLET_SHOULDER_CHAMFER_HEIGHT_MM,
+            'shoulder_chamfer_slope': (8.0 - 2.9) / COLLET_SHOULDER_CHAMFER_HEIGHT_MM,
+            'construction': 'single revolved manifold shell with stepped through bore and support-free 45-degree-class shoulder chamfer',
         })
     return triangles, {'layout': layout, 'collet_count': 2}
 
